@@ -3,359 +3,517 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gerardo J. Cuenca-Nevárez | Researcher Profile</title>
+<title>BioGea Research Group | UTM</title>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@300;400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-:root {
-  --ink: #0f1117;
-  --ink-light: #1e2235;
-  --ink-muted: #5a5f72;
-  --paper: #f7f4ee;
-  --paper-dark: #ede9e0;
-  --accent: #1a3a5c;
-  --accent-warm: #8b3a2a;
-  --accent-gold: #c9980a;
-  --rule: #c8c0b0;
-  --q2: #1a3a5c;
-  --q3: #5c3a1a;
-  --green: #1a6b3a;
+:root{
+  --ink:#0f1117;--ink-light:#1e2235;--ink-muted:#5a5f72;
+  --paper:#f7f4ee;--paper-dark:#ede9e0;
+  --accent:#1a3a5c;--warm:#8b3a2a;--gold:#c9980a;
+  --rule:#c8c0b0;--green:#1a6b3a;--q2:#1a3a5c;--q3:#5c3a1a;
 }
-* { margin:0; padding:0; box-sizing:border-box; }
-html { scroll-behavior: smooth; }
-body { font-family: 'EB Garamond', Georgia, serif; background: var(--ink); color: var(--paper); overflow-x: hidden; }
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'EB Garamond',Georgia,serif;background:var(--ink);color:var(--paper);overflow-x:hidden;}
+#canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.3;}
 
-#particles { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0; opacity:0.35; }
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:60px 40px;z-index:1;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-200px;left:-200px;width:700px;height:700px;background:radial-gradient(circle,rgba(201,152,10,.1) 0%,transparent 70%);animation:breathe 7s ease-in-out infinite;}
+.hero::after{content:'';position:absolute;bottom:-200px;right:-200px;width:500px;height:500px;background:radial-gradient(circle,rgba(26,58,92,.18) 0%,transparent 70%);animation:breathe 9s ease-in-out infinite reverse;}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
 
-.hero {
-  position:relative; min-height:100vh; display:flex; flex-direction:column;
-  justify-content:center; align-items:center; text-align:center; padding:60px 40px; z-index:1; overflow:hidden;
-}
-.hero::before {
-  content:''; position:absolute; top:-200px; left:-200px; width:600px; height:600px;
-  background:radial-gradient(circle,rgba(201,152,10,0.12) 0%,transparent 70%);
-  animation:breathe 6s ease-in-out infinite;
-}
-.hero::after {
-  content:''; position:absolute; bottom:-200px; right:-200px; width:500px; height:500px;
-  background:radial-gradient(circle,rgba(26,58,92,0.2) 0%,transparent 70%);
-  animation:breathe 8s ease-in-out infinite reverse;
-}
-@keyframes breathe { 0%,100%{transform:scale(1);opacity:.6} 50%{transform:scale(1.3);opacity:1} }
+.hero-eyebrow{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;opacity:0;animation:fadeUp .8s ease .2s forwards;}
+.hero-name{font-family:'Libre Baskerville',serif;font-size:clamp(40px,8vw,90px);font-weight:700;line-height:1.0;opacity:0;animation:fadeUp .8s ease .4s forwards;}
+.hero-name em{font-style:italic;color:var(--gold);font-weight:400;}
+.hero-coord{margin-top:16px;font-size:clamp(13px,2vw,18px);font-style:italic;color:rgba(247,244,238,.5);opacity:0;animation:fadeUp .8s ease .6s forwards;}
+.hero-coord strong{color:rgba(247,244,238,.75);font-style:normal;}
 
-.hero-label { font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:4px; text-transform:uppercase; color:var(--accent-gold); margin-bottom:24px; opacity:0; animation:slideDown .8s ease .2s forwards; }
-.hero-name { font-family:'Libre Baskerville',Georgia,serif; font-size:clamp(36px,7vw,80px); font-weight:700; line-height:1.05; color:var(--paper); opacity:0; animation:slideDown .8s ease .4s forwards; }
-.hero-name em { font-style:italic; color:var(--accent-gold); font-weight:400; }
-.hero-title { margin-top:20px; font-size:clamp(13px,2vw,17px); font-style:italic; color:rgba(247,244,238,.55); line-height:1.7; max-width:620px; opacity:0; animation:slideDown .8s ease .6s forwards; }
-.hero-ids { margin-top:36px; display:flex; flex-wrap:wrap; gap:12px; justify-content:center; opacity:0; animation:slideDown .8s ease .8s forwards; }
-.id-chip { font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:1.5px; text-transform:uppercase; padding:6px 14px; border:1px solid rgba(201,152,10,.3); border-radius:2px; color:rgba(247,244,238,.6); transition:all .3s; cursor:default; }
-.id-chip:hover { border-color:var(--accent-gold); color:var(--accent-gold); background:rgba(201,152,10,.08); transform:translateY(-2px); }
-.id-chip strong { color:var(--accent-gold); margin-right:4px; }
+.ids{margin-top:32px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;opacity:0;animation:fadeUp .8s ease .8s forwards;}
+.id-chip{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1.5px;padding:5px 13px;border:1px solid rgba(201,152,10,.3);border-radius:2px;color:rgba(247,244,238,.55);transition:all .3s;cursor:default;}
+.id-chip:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,152,10,.07);transform:translateY(-2px);}
+.id-chip strong{color:var(--gold);margin-right:4px;}
 
-.scroll-hint { position:absolute; bottom:36px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:8px; opacity:0; animation:slideDown .8s ease 1.2s forwards; }
-.scroll-hint span { font-family:'JetBrains Mono',monospace; font-size:7px; letter-spacing:3px; text-transform:uppercase; color:rgba(247,244,238,.3); }
-.scroll-arrow { width:1px; height:40px; background:linear-gradient(to bottom,rgba(201,152,10,.6),transparent); animation:scrollPulse 2s ease-in-out infinite; }
-@keyframes scrollPulse { 0%,100%{opacity:.4;transform:scaleY(1)} 50%{opacity:1;transform:scaleY(1.3)} }
-@keyframes slideDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+.scroll-cue{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeUp .8s ease 1.1s forwards;}
+.scroll-cue span{font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:3px;text-transform:uppercase;color:rgba(247,244,238,.25);}
+.scroll-line{width:1px;height:44px;background:linear-gradient(to bottom,rgba(201,152,10,.6),transparent);animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:.4;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.2)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}
 
-.kpi-strip { background:var(--ink); position:relative; z-index:1; }
-.kpi-strip-inner { max-width:1100px; margin:0 auto; padding:0 40px; display:grid; grid-template-columns:repeat(5,1fr); gap:1px; background:rgba(255,255,255,.06); }
-.kpi-card { background:var(--ink); padding:44px 20px 36px; text-align:center; cursor:default; position:relative; overflow:hidden; transition:background .3s; }
-.kpi-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:var(--accent-gold); transform:scaleX(0); transform-origin:left; transition:transform .4s ease; }
-.kpi-card:hover { background:var(--ink-light); }
-.kpi-card:hover::before { transform:scaleX(1); }
-.kpi-value { font-family:'Libre Baskerville',serif; font-size:52px; font-weight:700; line-height:1; color:var(--paper); transition:color .3s; }
-.kpi-card:hover .kpi-value { color:var(--accent-gold); }
-.kpi-value.warm { color:#e07060; }
-.kpi-value.gold { color:var(--accent-gold); }
-.kpi-label { font-family:'JetBrains Mono',monospace; font-size:8px; letter-spacing:2px; text-transform:uppercase; color:rgba(247,244,238,.4); margin-top:10px; line-height:1.5; }
-.kpi-sub { font-family:'EB Garamond',serif; font-size:11px; font-style:italic; color:rgba(247,244,238,.25); margin-top:4px; }
+/* KPI STRIP */
+.kpi-strip{background:var(--ink);position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.05);}
+.kpi-inner{max-width:1100px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:rgba(255,255,255,.05);}
+.kpi{background:var(--ink);padding:40px 20px 32px;text-align:center;cursor:default;position:relative;overflow:hidden;transition:background .3s;}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s ease;}
+.kpi:hover{background:var(--ink-light);}
+.kpi:hover::before{transform:scaleX(1);}
+.kpi-val{font-family:'Libre Baskerville',serif;font-size:48px;font-weight:700;line-height:1;color:var(--paper);transition:color .3s;}
+.kpi:hover .kpi-val{color:var(--gold);}
+.kpi-val.gold{color:var(--gold);}
+.kpi-val.warm{color:#e07060;}
+.kpi-label{font-family:'JetBrains Mono',monospace;font-size:7.5px;letter-spacing:2px;text-transform:uppercase;color:rgba(247,244,238,.35);margin-top:10px;line-height:1.5;}
+.kpi-sub{font-family:'EB Garamond',serif;font-size:11px;font-style:italic;color:rgba(247,244,238,.2);margin-top:3px;}
 
-.content { position:relative; z-index:1; background:var(--paper); color:var(--ink); }
-.section { max-width:1100px; margin:0 auto; padding:72px 40px; }
-.section-border { border-top:1px solid var(--rule); }
-.section-header { display:flex; align-items:baseline; gap:16px; margin-bottom:40px; }
-.section-num { font-family:'JetBrains Mono',monospace; font-size:9px; color:var(--accent-gold); letter-spacing:2px; }
-.section-title { font-family:'Libre Baskerville',serif; font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--ink); }
-.section-line { flex:1; height:1px; background:var(--rule); }
+/* CONTENT */
+.content{position:relative;z-index:1;background:var(--paper);color:var(--ink);}
+.section{max-width:1100px;margin:0 auto;padding:68px 40px;}
+.section+.section{border-top:1px solid var(--rule);}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:36px;}
+.sec-num{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--gold);letter-spacing:2px;}
+.sec-title{font-family:'Libre Baskerville',serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;}
+.sec-line{flex:1;height:1px;background:var(--rule);}
 
-.baremo-grid { display:grid; grid-template-columns:1fr 340px; gap:48px; align-items:start; }
-.baremo-panel { background:var(--ink); color:var(--paper); padding:36px; }
-.baremo-score-wrap { text-align:center; padding-bottom:28px; margin-bottom:28px; border-bottom:1px solid rgba(255,255,255,.1); }
-.baremo-score { font-family:'Libre Baskerville',serif; font-size:72px; font-weight:700; color:var(--accent-gold); line-height:1; }
-.baremo-denom { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:2px; color:rgba(247,244,238,.3); margin-top:4px; }
-.baremo-approved { display:inline-flex; align-items:center; gap:6px; margin-top:10px; font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:2px; color:#4ade80; text-transform:uppercase; }
-.approved-dot { width:6px; height:6px; border-radius:50%; background:#4ade80; animation:pulseGreen 2s ease-in-out infinite; }
-@keyframes pulseGreen { 0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,.4)} 50%{box-shadow:0 0 0 6px rgba(74,222,128,0)} }
-.baremo-rows { display:flex; flex-direction:column; gap:14px; }
-.baremo-row { display:flex; align-items:center; gap:12px; }
-.baremo-row-label { font-family:'JetBrains Mono',monospace; font-size:7.5px; letter-spacing:1px; text-transform:uppercase; color:rgba(247,244,238,.45); flex:1; min-width:0; }
-.baremo-track { width:90px; height:3px; background:rgba(255,255,255,.1); border-radius:2px; overflow:hidden; }
-.baremo-fill { height:100%; background:var(--accent-gold); border-radius:2px; width:0; transition:width 1.4s cubic-bezier(.25,1,.5,1); }
-.baremo-pts { font-family:'JetBrains Mono',monospace; font-size:9px; color:rgba(247,244,238,.6); min-width:36px; text-align:right; }
+/* ARTICLE CARDS */
+.articles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px;}
+.art-card{background:var(--paper-dark);border:1px solid var(--rule);padding:22px;cursor:pointer;transition:all .3s;position:relative;overflow:hidden;}
+.art-card::after{content:'Ver resumen →';position:absolute;bottom:16px;right:16px;font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:1px;text-transform:uppercase;color:var(--gold);opacity:0;transition:opacity .3s;}
+.art-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.12);border-color:var(--gold);}
+.art-card:hover::after{opacity:1;}
+.art-q{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:500;padding:2px 8px;border-radius:2px;color:white;margin-bottom:12px;}
+.art-q.Q2{background:var(--q2);}
+.art-q.Q3{background:var(--q3);}
+.art-q.INT{background:var(--green);}
+.art-title{font-size:14px;font-style:italic;color:var(--ink);line-height:1.4;margin-bottom:8px;}
+.art-journal{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--ink-muted);letter-spacing:.3px;}
+.art-year{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--gold);margin-top:6px;}
 
-.articles-table { width:100%; border-collapse:collapse; }
-.articles-table thead tr { border-bottom:2px solid var(--ink); }
-.articles-table th { font-family:'JetBrains Mono',monospace; font-size:8px; letter-spacing:2px; text-transform:uppercase; color:var(--ink-muted); padding:10px 12px; text-align:left; font-weight:500; }
-.articles-table tbody tr { border-bottom:1px solid var(--paper-dark); transition:background .2s,transform .2s; cursor:default; }
-.articles-table tbody tr:hover { background:var(--paper-dark); transform:translateX(4px); }
-.articles-table td { padding:14px 12px; vertical-align:top; font-size:13.5px; line-height:1.4; }
-.article-title { font-style:italic; color:var(--ink); }
-.journal-tag { font-family:'JetBrains Mono',monospace; font-size:8.5px; color:var(--ink-muted); margin-top:4px; letter-spacing:.3px; }
-.qbadge { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:500; padding:3px 8px; border-radius:2px; color:white; letter-spacing:.5px; }
-.qbadge.Q2 { background:var(--q2); }
-.qbadge.Q3 { background:var(--q3); }
-.qbadge.INT { background:var(--green); }
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(15,17,23,.85);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(4px);}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:var(--paper);max-width:720px;width:100%;max-height:88vh;overflow-y:auto;position:relative;transform:translateY(20px);transition:transform .3s;}
+.modal-overlay.open .modal{transform:translateY(0);}
+.modal-header{background:var(--ink);color:var(--paper);padding:28px 32px 24px;position:sticky;top:0;z-index:2;}
+.modal-q{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.modal-title{font-family:'Libre Baskerville',serif;font-size:17px;font-style:italic;line-height:1.4;}
+.modal-close{position:absolute;top:20px;right:24px;background:none;border:none;color:rgba(247,244,238,.5);font-size:20px;cursor:pointer;transition:color .2s;font-family:sans-serif;}
+.modal-close:hover{color:var(--gold);}
+.modal-body{padding:28px 32px;}
+.modal-meta{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--rule);}
+.modal-meta-item strong{display:block;font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-muted);margin-bottom:3px;}
+.modal-meta-item span{font-size:13px;color:var(--ink);}
+.modal-lang-tabs{display:flex;gap:2px;margin-bottom:18px;}
+.lang-tab{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1px;padding:6px 14px;border:1px solid var(--rule);background:none;cursor:pointer;color:var(--ink-muted);transition:all .2s;}
+.lang-tab.active{background:var(--ink);color:var(--gold);border-color:var(--ink);}
+.abstract-text{font-size:14.5px;line-height:1.7;color:var(--ink);display:none;}
+.abstract-text.show{display:block;}
+.modal-doi{margin-top:20px;padding-top:16px;border-top:1px solid var(--rule);}
+.modal-doi a{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent);text-decoration:none;letter-spacing:.3px;word-break:break-all;}
+.modal-doi a:hover{color:var(--gold);text-decoration:underline;}
 
-.doctoral-card { background:var(--paper-dark); border-left:4px solid var(--accent); padding:32px 36px; transition:border-color .3s; }
-.doctoral-card:hover { border-color:var(--accent-gold); }
-.doctoral-phase-badge { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:8px; letter-spacing:2px; text-transform:uppercase; background:var(--accent-warm); color:white; padding:4px 12px; margin-bottom:16px; }
-.doctoral-thesis-title { font-size:17px; font-style:italic; color:var(--ink); line-height:1.5; max-width:700px; margin-bottom:24px; }
-.doctoral-meta { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; padding-top:20px; border-top:1px solid var(--rule); }
-.doctoral-meta-item strong { display:block; font-family:'JetBrains Mono',monospace; font-size:7px; letter-spacing:2px; text-transform:uppercase; color:var(--ink-muted); margin-bottom:4px; }
-.doctoral-meta-item span { font-size:13px; color:var(--ink); }
+/* TIMELINE */
+.timeline{position:relative;padding-left:32px;}
+.timeline::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:1px;background:linear-gradient(to bottom,var(--gold),var(--rule));}
+.tl-item{position:relative;margin-bottom:28px;opacity:0;transform:translateX(-16px);transition:all .6s ease;}
+.tl-item.visible{opacity:1;transform:translateX(0);}
+.tl-dot{position:absolute;left:-37px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--gold);border:2px solid var(--paper);}
+.tl-date{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:4px;}
+.tl-title{font-size:14px;font-style:italic;color:var(--ink);line-height:1.4;}
+.tl-journal{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--ink-muted);margin-top:3px;}
+.tl-badge{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:7px;padding:1px 6px;border-radius:2px;color:white;margin-top:4px;}
 
-.vis-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
-.vis-card { background:var(--paper-dark); padding:24px 20px; border:1px solid var(--rule); transition:all .3s; cursor:default; position:relative; overflow:hidden; }
-.vis-card::before { content:''; position:absolute; bottom:0; left:0; right:0; height:2px; background:var(--accent-gold); transform:scaleX(0); transform-origin:left; transition:transform .4s ease; }
-.vis-card:hover { transform:translateY(-4px); box-shadow:0 8px 24px rgba(0,0,0,.1); border-color:var(--accent-gold); }
-.vis-card:hover::before { transform:scaleX(1); }
-.vis-platform { font-family:'JetBrains Mono',monospace; font-size:7.5px; letter-spacing:2px; text-transform:uppercase; color:var(--ink-muted); margin-bottom:10px; }
-.vis-id { font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--accent); line-height:1.5; word-break:break-all; }
-.vis-status { display:inline-flex; align-items:center; gap:5px; margin-top:12px; font-family:'JetBrains Mono',monospace; font-size:7.5px; letter-spacing:1px; text-transform:uppercase; color:var(--green); }
-.vis-dot { width:5px; height:5px; border-radius:50%; background:var(--green); animation:pulseGreen 2.5s ease-in-out infinite; }
+/* BAREMO */
+.baremo-wrap{display:grid;grid-template-columns:1fr 320px;gap:40px;align-items:start;}
+.baremo-panel{background:var(--ink);color:var(--paper);padding:32px;}
+.baremo-lbl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:18px;}
+.baremo-score-wrap{text-align:center;padding-bottom:24px;margin-bottom:24px;border-bottom:1px solid rgba(255,255,255,.08);}
+.b-score{font-family:'Libre Baskerville',serif;font-size:68px;font-weight:700;color:var(--gold);line-height:1;}
+.b-denom{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;color:rgba(247,244,238,.25);margin-top:3px;}
+.b-ok{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;color:#4ade80;text-transform:uppercase;}
+.b-dot{width:6px;height:6px;border-radius:50%;background:#4ade80;animation:glow 2s ease-in-out infinite;}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,.4)}50%{box-shadow:0 0 0 6px rgba(74,222,128,0)}}
+.b-rows{display:flex;flex-direction:column;gap:14px;}
+.b-row{display:flex;align-items:center;gap:10px;}
+.b-lbl{font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:1px;text-transform:uppercase;color:rgba(247,244,238,.4);flex:1;}
+.b-track{width:80px;height:3px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden;}
+.b-fill{height:100%;background:var(--gold);border-radius:2px;width:0;transition:width 1.4s cubic-bezier(.25,1,.5,1);}
+.b-pts{font-family:'JetBrains Mono',monospace;font-size:8px;color:rgba(247,244,238,.55);min-width:36px;text-align:right;}
 
-.biogea-wrap { display:grid; grid-template-columns:1.1fr 1fr; gap:1px; background:var(--rule); border:1px solid var(--rule); }
-.biogea-col { background:var(--paper); padding:32px; }
-.member-list { list-style:none; display:flex; flex-direction:column; gap:10px; }
-.member-item { display:flex; align-items:center; gap:10px; padding-bottom:10px; border-bottom:1px solid var(--paper-dark); font-size:13.5px; transition:transform .2s; cursor:default; }
-.member-item:last-child { border-bottom:none; }
-.member-item:hover { transform:translateX(6px); }
-.role-badge { font-family:'JetBrains Mono',monospace; font-size:7px; letter-spacing:1px; text-transform:uppercase; color:white; padding:2px 6px; border-radius:2px; white-space:nowrap; }
-.role-badge.coord { background:var(--accent-warm); }
-.role-badge.int { background:var(--accent); }
-.role-badge.ext { background:var(--ink-muted); }
-.role-badge.est { background:var(--green); }
-.member-inst { font-size:11px; font-style:italic; color:var(--ink-muted); margin-left:auto; }
-.line-list { display:flex; flex-direction:column; gap:14px; }
-.line-item { display:flex; gap:14px; align-items:flex-start; }
-.line-num { font-family:'JetBrains Mono',monospace; font-size:9px; color:var(--accent-gold); font-weight:500; min-width:18px; margin-top:2px; }
-.line-text { font-size:13.5px; font-style:italic; color:var(--ink); line-height:1.45; }
-.alliance-section { margin-top:24px; padding-top:20px; border-top:1px solid var(--rule); }
-.alliance-label { font-family:'JetBrains Mono',monospace; font-size:7.5px; letter-spacing:2px; text-transform:uppercase; color:var(--ink-muted); margin-bottom:10px; }
-.alliance-text { font-size:13px; font-style:italic; color:var(--ink-muted); line-height:1.7; }
+/* DOCTORAL */
+.doctoral{background:var(--paper-dark);border-left:4px solid var(--accent);padding:30px 34px;transition:border-color .3s;}
+.doctoral:hover{border-color:var(--gold);}
+.doc-badge{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:7.5px;letter-spacing:2px;text-transform:uppercase;background:var(--warm);color:white;padding:3px 10px;margin-bottom:14px;}
+.doc-title{font-size:17px;font-style:italic;line-height:1.5;max-width:680px;margin-bottom:20px;}
+.doc-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-top:16px;border-top:1px solid var(--rule);}
+.doc-meta-item strong{display:block;font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-muted);margin-bottom:3px;}
+.doc-meta-item span{font-size:13px;}
 
-.footer { background:var(--ink-light); color:rgba(247,244,238,.35); padding:24px 40px; position:relative; z-index:1; }
-.footer-inner { max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; }
-.footer-text { font-family:'JetBrains Mono',monospace; font-size:8px; letter-spacing:2px; text-transform:uppercase; }
+/* VIS */
+.vis-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.vis-card{background:var(--paper-dark);border:1px solid var(--rule);padding:22px 18px;transition:all .3s;cursor:default;position:relative;overflow:hidden;}
+.vis-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.vis-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.1);border-color:var(--gold);}
+.vis-card:hover::after{transform:scaleX(1);}
+.vis-plat{font-family:'JetBrains Mono',monospace;font-size:7.5px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-muted);margin-bottom:8px;}
+.vis-id{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent);line-height:1.5;word-break:break-all;}
+.vis-status{display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:1px;text-transform:uppercase;color:var(--green);}
+.v-dot{width:5px;height:5px;border-radius:50%;background:var(--green);animation:glow 2.5s ease-in-out infinite;}
 
-.reveal { opacity:0; transform:translateY(28px); transition:opacity .7s ease,transform .7s ease; }
-.reveal.visible { opacity:1; transform:translateY(0); }
+/* BIOGEA MEMBERS */
+.bg-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);}
+.bg-col{background:var(--paper);padding:28px;}
+.mem-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.mem-item{display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid var(--paper-dark);font-size:13.5px;transition:transform .2s;cursor:default;}
+.mem-item:last-child{border-bottom:none;}
+.mem-item:hover{transform:translateX(6px);}
+.role{font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:1px;text-transform:uppercase;color:white;padding:2px 5px;border-radius:2px;white-space:nowrap;}
+.role.coord{background:var(--warm);}
+.role.int{background:var(--accent);}
+.role.ext{background:var(--ink-muted);}
+.role.est{background:var(--green);}
+.mem-inst{font-size:11px;font-style:italic;color:var(--ink-muted);margin-left:auto;}
+.line-list{display:flex;flex-direction:column;gap:12px;}
+.line-item{display:flex;gap:12px;}
+.l-num{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--gold);min-width:18px;margin-top:2px;}
+.l-text{font-size:13.5px;font-style:italic;line-height:1.4;}
+.alliance{margin-top:20px;padding-top:16px;border-top:1px solid var(--rule);}
+.alliance-lbl{font-family:'JetBrains Mono',monospace;font-size:7.5px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-muted);margin-bottom:8px;}
+
+/* FOOTER */
+.footer{background:var(--ink-light);color:rgba(247,244,238,.3);padding:20px 40px;position:relative;z-index:1;}
+.footer-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;}
+.f-text{font-family:'JetBrains Mono',monospace;font-size:7.5px;letter-spacing:2px;text-transform:uppercase;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
 
 @media(max-width:768px){
-  .kpi-strip-inner{grid-template-columns:repeat(3,1fr)}
-  .baremo-grid{grid-template-columns:1fr}
-  .doctoral-meta{grid-template-columns:repeat(2,1fr)}
-  .vis-grid{grid-template-columns:repeat(2,1fr)}
-  .biogea-wrap{grid-template-columns:1fr}
-  .section{padding:48px 20px}
+  .kpi-inner{grid-template-columns:repeat(3,1fr);}
+  .articles-grid{grid-template-columns:1fr;}
+  .baremo-wrap{grid-template-columns:1fr;}
+  .doc-meta{grid-template-columns:repeat(2,1fr);}
+  .vis-grid{grid-template-columns:repeat(2,1fr);}
+  .bg-grid{grid-template-columns:1fr;}
+  .section{padding:48px 20px;}
 }
 </style>
 </head>
 <body>
-<canvas id="particles"></canvas>
+<canvas id="canvas"></canvas>
 
+<!-- HERO -->
 <section class="hero">
-  <div class="hero-label">◆ Researcher Profile · BioGea Research Group · UTM · 2026</div>
-  <h1 class="hero-name">Gerardo <em>José</em><br>Cuenca-Nevárez</h1>
-  <p class="hero-title">Blgo. Mrno. · MSc. · Doctoral Candidate in Agrarian Sciences<br>Professor &amp; Laboratory Coordinator · Universidad Técnica de Manabí<br>Coordinator, BioGea Research Group · FACM – Sucre Extension</p>
-  <div class="hero-ids">
+  <div class="hero-eyebrow">◆ Research Group Profile · Universidad Técnica de Manabí · 2026</div>
+  <h1 class="hero-name">BioGea <em>Research</em><br>Group</h1>
+  <p class="hero-coord">Coordinador: <strong>Blgo. Mrno. Gerardo José Cuenca-Nevárez, MSc.</strong><br>Facultad de Acuicultura y Ciencias del Mar · Extensión Sucre · UTM</p>
+  <div class="ids">
     <div class="id-chip"><strong>ORCID</strong> 0000-0002-1128-3013</div>
     <div class="id-chip"><strong>Scopus</strong> 57208577798</div>
     <div class="id-chip"><strong>RNI</strong> REG-INV-19-00897</div>
     <div class="id-chip"><strong>Google Scholar</strong> XvsZvX8AAAAJ</div>
     <div class="id-chip"><strong>UTM</strong> Bahía de Caráquez</div>
   </div>
-  <div class="scroll-hint"><span>Scroll</span><div class="scroll-arrow"></div></div>
+  <div class="scroll-cue"><span>Scroll</span><div class="scroll-line"></div></div>
 </section>
 
+<!-- KPI -->
 <div class="kpi-strip">
-  <div class="kpi-strip-inner">
-    <div class="kpi-card"><div class="kpi-value" data-target="6">0</div><div class="kpi-label">Artículos<br>Scopus/WoS</div><div class="kpi-sub">año 2025</div></div>
-    <div class="kpi-card"><div class="kpi-value warm" data-target="2">0</div><div class="kpi-label">Artículos<br>Q2</div><div class="kpi-sub">alto impacto</div></div>
-    <div class="kpi-card"><div class="kpi-value" data-target="1">0</div><div class="kpi-label">Capítulo<br>Springer</div><div class="kpi-sub">internacional</div></div>
-    <div class="kpi-card"><div class="kpi-value gold" data-target="78">0</div><div class="kpi-label">Baremo<br>BioGea</div><div class="kpi-sub">sobre 100</div></div>
-    <div class="kpi-card"><div class="kpi-value warm" data-target="11">0</div><div class="kpi-label">Miembros<br>BioGea</div><div class="kpi-sub">int. + ext.</div></div>
+  <div class="kpi-inner">
+    <div class="kpi"><div class="kpi-val" data-target="6">0</div><div class="kpi-label">Artículos<br>Scopus/WoS</div><div class="kpi-sub">año 2025</div></div>
+    <div class="kpi"><div class="kpi-val warm" data-target="2">0</div><div class="kpi-label">Artículos<br>Q2</div><div class="kpi-sub">alto impacto</div></div>
+    <div class="kpi"><div class="kpi-val" data-target="1">0</div><div class="kpi-label">Capítulo<br>Springer</div><div class="kpi-sub">internacional</div></div>
+    <div class="kpi"><div class="kpi-val gold" data-target="78">0</div><div class="kpi-label">Baremo<br>BioGea</div><div class="kpi-sub">sobre 100</div></div>
+    <div class="kpi"><div class="kpi-val warm" data-target="11">0</div><div class="kpi-label">Miembros<br>BioGea</div><div class="kpi-sub">int. + ext.</div></div>
   </div>
 </div>
 
+<!-- CONTENT -->
 <div class="content">
-  <div class="section">
-    <div class="section-header reveal"><span class="section-num">§ 01</span><span class="section-title">Producción Científica 2025</span><div class="section-line"></div></div>
-    <div class="baremo-grid">
-      <div class="reveal">
-        <table class="articles-table">
-          <thead><tr><th>Título / Revista</th><th>Q</th><th>Base</th></tr></thead>
-          <tbody>
-            <tr><td><div class="article-title">Population fluctuation of the broad mite <em>P. latus</em> in <em>Capsicum annuum</em></div><div class="journal-tag">Journal of Ecological Engineering</div></td><td><span class="qbadge Q2">Q2</span></td><td><span class="qbadge" style="background:#444">Scopus</span></td></tr>
-            <tr><td><div class="article-title">Phytochemical characterization of black mangrove <em>Avicennia germinans</em></div><div class="journal-tag">South African Journal of Chemical Engineering</div></td><td><span class="qbadge Q2">Q2</span></td><td><span class="qbadge" style="background:#444">Scopus</span></td></tr>
-            <tr><td><div class="article-title">Effect of extraction solvent on bioactive compounds in <em>Momordica charantia</em></div><div class="journal-tag">Edelweiss Applied Science and Technology</div></td><td><span class="qbadge Q3">Q3</span></td><td><span class="qbadge" style="background:#444">Scopus</span></td></tr>
-            <tr><td><div class="article-title">Physicochemical characterization of melloco mucilage <em>Ullucus tuberosus</em></div><div class="journal-tag">Revista Colombiana de Ciencias Hortícolas</div></td><td><span class="qbadge Q3">Q3</span></td><td><span class="qbadge" style="background:#444">Scopus</span></td></tr>
-            <tr><td><div class="article-title">Physicochemical Factors Affecting Nitrogen Mineralization in Tropical Pastures</div><div class="journal-tag">Sarhad Journal of Agriculture</div></td><td><span class="qbadge Q3">Q3</span></td><td><span class="qbadge" style="background:#444">Scopus</span></td></tr>
-            <tr><td><div class="article-title">Análisis químico proximal de residuos de cerveza artesanal en cerdos de traspatio</div><div class="journal-tag">Revista Mexicana de Ciencias Pecuarias</div></td><td><span class="qbadge Q3">Q3</span></td><td><span class="qbadge" style="background:#444">Scopus</span></td></tr>
-            <tr><td><div class="article-title">Multivariate Analysis of Ecological Resilience — "La Segua" Wetland</div><div class="journal-tag">Capítulo 13 · Springer Nature · DOI 10.1007/978-3-031-91982-4_13</div></td><td><span class="qbadge INT">INT</span></td><td><span class="qbadge" style="background:#1a5c3a">Springer</span></td></tr>
-          </tbody>
-        </table>
+
+<!-- § 01 ARTÍCULOS -->
+<div class="section">
+  <div class="sec-head reveal"><span class="sec-num">§ 01</span><span class="sec-title">Producción Científica 2025</span><div class="sec-line"></div></div>
+  <div class="articles-grid" id="articles-grid"></div>
+</div>
+
+<!-- § 02 LÍNEA DE TIEMPO -->
+<div class="section">
+  <div class="sec-head reveal"><span class="sec-num">§ 02</span><span class="sec-title">Línea de Tiempo de Publicaciones</span><div class="sec-line"></div></div>
+  <div class="timeline" id="timeline"></div>
+</div>
+
+<!-- § 03 DOCTORAL + BAREMO -->
+<div class="section">
+  <div class="sec-head reveal"><span class="sec-num">§ 03</span><span class="sec-title">Investigación Doctoral &amp; Evaluación Baremo</span><div class="sec-line"></div></div>
+  <div class="baremo-wrap">
+    <div class="doctoral reveal">
+      <div class="doc-badge">En curso · Resultados &amp; Discusión</div>
+      <div class="doc-title">"Nitrógeno rápidamente mineralizable relacionado con el rendimiento y emisión de N₂O en pastos tropicales de la provincia de Manabí, Ecuador"</div>
+      <div class="doc-meta">
+        <div class="doc-meta-item"><strong>Programa</strong><span>Doctorado en Ciencias Agrarias</span></div>
+        <div class="doc-meta-item"><strong>Institución</strong><span>UNAL Palmira, Colombia</span></div>
+        <div class="doc-meta-item"><strong>Director</strong><span>Ph.D. Juan Carlos Menjivar Flores</span></div>
+        <div class="doc-meta-item"><strong>Línea</strong><span>Manejo de Suelos y Aguas</span></div>
       </div>
-      <div class="baremo-panel reveal">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--accent-gold);margin-bottom:20px;">◆ Baremo UTM · 2025</div>
-        <div class="baremo-score-wrap">
-          <div class="baremo-score" id="baremo-score">0</div>
-          <div class="baremo-denom">/ 100 puntos</div>
-          <div class="baremo-approved"><div class="approved-dot"></div>Aprobado — mínimo 70</div>
-        </div>
-        <div class="baremo-rows">
-          <div class="baremo-row"><div class="baremo-row-label">Formación Talento Humano</div><div class="baremo-track"><div class="baremo-fill" data-pct="100"></div></div><div class="baremo-pts">10/10</div></div>
-          <div class="baremo-row"><div class="baremo-row-label">Producción Científica</div><div class="baremo-track"><div class="baremo-fill" data-pct="100"></div></div><div class="baremo-pts">35/35</div></div>
-          <div class="baremo-row"><div class="baremo-row-label">Ejecución de Proyectos</div><div class="baremo-track"><div class="baremo-fill" data-pct="27"></div></div><div class="baremo-pts">8/30</div></div>
-          <div class="baremo-row"><div class="baremo-row-label">Gestión y Visibilidad</div><div class="baremo-track"><div class="baremo-fill" data-pct="100"></div></div><div class="baremo-pts">15/15</div></div>
-          <div class="baremo-row"><div class="baremo-row-label">Transferencia a la Sociedad</div><div class="baremo-track"><div class="baremo-fill" data-pct="100"></div></div><div class="baremo-pts">10/10</div></div>
-        </div>
+    </div>
+    <div class="baremo-panel reveal">
+      <div class="baremo-lbl">◆ Baremo UTM · Res. RHCU-194-2025</div>
+      <div class="baremo-score-wrap">
+        <div class="b-score" id="b-score">0</div>
+        <div class="b-denom">/ 100 puntos</div>
+        <div class="b-ok"><div class="b-dot"></div>Aprobado — mínimo 70</div>
+      </div>
+      <div class="b-rows">
+        <div class="b-row"><div class="b-lbl">Formación Talento Humano</div><div class="b-track"><div class="b-fill" data-pct="100"></div></div><div class="b-pts">10/10</div></div>
+        <div class="b-row"><div class="b-lbl">Producción Científica</div><div class="b-track"><div class="b-fill" data-pct="100"></div></div><div class="b-pts">35/35</div></div>
+        <div class="b-row"><div class="b-lbl">Ejecución de Proyectos</div><div class="b-track"><div class="b-fill" data-pct="27"></div></div><div class="b-pts">8/30</div></div>
+        <div class="b-row"><div class="b-lbl">Gestión y Visibilidad</div><div class="b-track"><div class="b-fill" data-pct="100"></div></div><div class="b-pts">15/15</div></div>
+        <div class="b-row"><div class="b-lbl">Transferencia a la Sociedad</div><div class="b-track"><div class="b-fill" data-pct="100"></div></div><div class="b-pts">10/10</div></div>
       </div>
     </div>
   </div>
+</div>
 
-  <div class="section section-border">
-    <div class="section-header reveal"><span class="section-num">§ 02</span><span class="section-title">Investigación Doctoral en Curso</span><div class="section-line"></div></div>
-    <div class="doctoral-card reveal">
-      <div class="doctoral-phase-badge">En curso · Resultados &amp; Discusión</div>
-      <div class="doctoral-thesis-title">"Nitrógeno rápidamente mineralizable relacionado con el rendimiento y emisión de N₂O en pastos tropicales de la provincia de Manabí, Ecuador"</div>
-      <div class="doctoral-meta">
-        <div class="doctoral-meta-item"><strong>Programa</strong><span>Doctorado en Ciencias Agrarias</span></div>
-        <div class="doctoral-meta-item"><strong>Institución</strong><span>UNAL Palmira, Colombia</span></div>
-        <div class="doctoral-meta-item"><strong>Director</strong><span>Ph.D. Juan Carlos Menjivar Flores</span></div>
-        <div class="doctoral-meta-item"><strong>Línea</strong><span>Manejo de Suelos y Aguas</span></div>
+<!-- § 04 VISIBILIDAD -->
+<div class="section">
+  <div class="sec-head reveal"><span class="sec-num">§ 04</span><span class="sec-title">Plataformas de Visibilidad Académica</span><div class="sec-line"></div></div>
+  <div class="vis-grid">
+    <div class="vis-card reveal"><div class="vis-plat">ORCID</div><div class="vis-id">0000-0002-1128-3013</div><div class="vis-status"><div class="v-dot"></div>Activo</div></div>
+    <div class="vis-card reveal"><div class="vis-plat">Scopus Author ID</div><div class="vis-id">57208577798</div><div class="vis-status"><div class="v-dot"></div>Verificado</div></div>
+    <div class="vis-card reveal"><div class="vis-plat">RNI Senescyt</div><div class="vis-id">REG-INV-19-00897<br>Investigador Acreditado</div><div class="vis-status"><div class="v-dot"></div>Acreditado</div></div>
+    <div class="vis-card reveal"><div class="vis-plat">Google Scholar</div><div class="vis-id">XvsZvX8AAAAJ</div><div class="vis-status"><div class="v-dot"></div>Activo</div></div>
+    <div class="vis-card reveal"><div class="vis-plat">CvLAC</div><div class="vis-id">scienti.minciencias.gov.co</div><div class="vis-status"><div class="v-dot"></div>Activo</div></div>
+    <div class="vis-card reveal"><div class="vis-plat">LinkedIn</div><div class="vis-id">gerardo-j-cuenca-nevárez-4a2283250</div><div class="vis-status"><div class="v-dot"></div>Activo</div></div>
+    <div class="vis-card reveal"><div class="vis-plat">Editorial Board</div><div class="vis-id">MLAJ Scientific Journal</div><div class="vis-status"><div class="v-dot"></div>Miembro Activo</div></div>
+    <div class="vis-card reveal"><div class="vis-plat">Peer Review</div><div class="vis-id">Colegio Mayor de Antioquia · Revisor internacional</div><div class="vis-status"><div class="v-dot"></div>Certificado</div></div>
+  </div>
+</div>
+
+<!-- § 05 BIOGEA -->
+<div class="section">
+  <div class="sec-head reveal"><span class="sec-num">§ 05</span><span class="sec-title">Grupo BioGea Research Group</span><div class="sec-line"></div></div>
+  <div class="bg-grid reveal">
+    <div class="bg-col">
+      <ul class="mem-list">
+        <li class="mem-item"><span class="role coord">Coord.</span> Gerardo J. Cuenca-Nevárez <span class="mem-inst">UTM</span></li>
+        <li class="mem-item"><span class="role int">Int.</span> Maritza Viviana Talledo Solórzano <span class="mem-inst">UTM</span></li>
+        <li class="mem-item"><span class="role int">Int.</span> Anderson Pazmiño Castro <span class="mem-inst">UTM</span></li>
+        <li class="mem-item"><span class="role int">Int.</span> Jeni María Zambrano Mendoza <span class="mem-inst">UTM</span></li>
+        <li class="mem-item"><span class="role int">Int.</span> Oscar Luis Torres Barberán <span class="mem-inst">UTM</span></li>
+        <li class="mem-item"><span class="role int">Int.</span> María Hipatia Delgado Demera <span class="mem-inst">UTM</span></li>
+        <li class="mem-item"><span class="role est">Est.</span> María Monserrate Lara Mera <span class="mem-inst">UTM</span></li>
+        <li class="mem-item"><span class="role ext">Ext.</span> Juan Carlos Menjivar Flores <span class="mem-inst">UNAL</span></li>
+        <li class="mem-item"><span class="role ext">Ext.</span> Víctor Hugo Nevárez Barberán <span class="mem-inst">ULEAM</span></li>
+        <li class="mem-item"><span class="role ext">Ext.</span> Danny Leonel Cuenca Nevárez <span class="mem-inst">GenteOil</span></li>
+        <li class="mem-item"><span class="role ext">Ext.</span> Eduardo Antonio Caicedo Coello <span class="mem-inst">ULEAM</span></li>
+      </ul>
+    </div>
+    <div class="bg-col">
+      <div class="line-list">
+        <div class="line-item"><span class="l-num">L1</span><span class="l-text">Calidad de agua y estuarios — monitoreo fisicoquímico y biológico de sistemas costeros</span></div>
+        <div class="line-item"><span class="l-num">L2</span><span class="l-text">Manejo de suelos y aguas — mineralización de nitrógeno y emisiones de GEI</span></div>
+        <div class="line-item"><span class="l-num">L3</span><span class="l-text">Ecología costera y resiliencia socioambiental ante el cambio climático</span></div>
+        <div class="line-item"><span class="l-num">L4</span><span class="l-text">Acuicultura sostenible e innovación en biotecnología marina</span></div>
+        <div class="line-item"><span class="l-num">L5</span><span class="l-text">Georeferenciación y distribución de fitoplancton en sistemas estuarinos</span></div>
+      </div>
+      <div class="alliance">
+        <div class="alliance-lbl">Alianzas Interinstitucionales</div>
+        <div style="font-size:13px;font-style:italic;color:var(--ink-muted);line-height:1.7;">UNAL Palmira · ULEAM Sucre · Proyecto El Pajonal · Colegio Mayor de Antioquia</div>
       </div>
     </div>
   </div>
+</div>
 
-  <div class="section section-border">
-    <div class="section-header reveal"><span class="section-num">§ 03</span><span class="section-title">Plataformas de Visibilidad Académica</span><div class="section-line"></div></div>
-    <div class="vis-grid">
-      <div class="vis-card reveal"><div class="vis-platform">ORCID</div><div class="vis-id">0000-0002-1128-3013</div><div class="vis-status"><div class="vis-dot"></div>Activo</div></div>
-      <div class="vis-card reveal"><div class="vis-platform">Scopus Author ID</div><div class="vis-id">57208577798</div><div class="vis-status"><div class="vis-dot"></div>Verificado</div></div>
-      <div class="vis-card reveal"><div class="vis-platform">RNI Senescyt</div><div class="vis-id">REG-INV-19-00897<br>Investigador Acreditado</div><div class="vis-status"><div class="vis-dot"></div>Acreditado</div></div>
-      <div class="vis-card reveal"><div class="vis-platform">Google Scholar</div><div class="vis-id">XvsZvX8AAAAJ</div><div class="vis-status"><div class="vis-dot"></div>Activo</div></div>
-      <div class="vis-card reveal"><div class="vis-platform">CvLAC</div><div class="vis-id">scienti.minciencias.gov.co</div><div class="vis-status"><div class="vis-dot"></div>Activo</div></div>
-      <div class="vis-card reveal"><div class="vis-platform">LinkedIn</div><div class="vis-id">gerardo-j-cuenca-nevárez-4a2283250</div><div class="vis-status"><div class="vis-dot"></div>Activo</div></div>
-      <div class="vis-card reveal"><div class="vis-platform">Editorial Board</div><div class="vis-id">MLAJ Scientific Journal</div><div class="vis-status"><div class="vis-dot"></div>Miembro Activo</div></div>
-      <div class="vis-card reveal"><div class="vis-platform">Peer Review</div><div class="vis-id">Colegio Mayor de Antioquia</div><div class="vis-status"><div class="vis-dot"></div>Certificado</div></div>
+</div><!-- /content -->
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-q" id="m-q"></div>
+      <div class="modal-title" id="m-title"></div>
+      <button class="modal-close" id="modal-close">✕</button>
     </div>
-  </div>
-
-  <div class="section section-border">
-    <div class="section-header reveal"><span class="section-num">§ 04</span><span class="section-title">Grupo BioGea Research Group</span><div class="section-line"></div></div>
-    <div class="biogea-wrap reveal">
-      <div class="biogea-col">
-        <ul class="member-list">
-          <li class="member-item"><span class="role-badge coord">Coord.</span> Gerardo J. Cuenca-Nevárez <span class="member-inst">UTM</span></li>
-          <li class="member-item"><span class="role-badge int">Int.</span> Maritza Viviana Talledo Solórzano <span class="member-inst">UTM</span></li>
-          <li class="member-item"><span class="role-badge int">Int.</span> Anderson Pazmiño Castro <span class="member-inst">UTM</span></li>
-          <li class="member-item"><span class="role-badge int">Int.</span> Jeni María Zambrano Mendoza <span class="member-inst">UTM</span></li>
-          <li class="member-item"><span class="role-badge int">Int.</span> Oscar Luis Torres Barberán <span class="member-inst">UTM</span></li>
-          <li class="member-item"><span class="role-badge int">Int.</span> María Hipatia Delgado Demera <span class="member-inst">UTM</span></li>
-          <li class="member-item"><span class="role-badge est">Est.</span> María Monserrate Lara Mera <span class="member-inst">UTM</span></li>
-          <li class="member-item"><span class="role-badge ext">Ext.</span> Juan Carlos Menjivar Flores <span class="member-inst">UNAL</span></li>
-          <li class="member-item"><span class="role-badge ext">Ext.</span> Víctor Hugo Nevárez Barberán <span class="member-inst">ULEAM</span></li>
-          <li class="member-item"><span class="role-badge ext">Ext.</span> Danny Leonel Cuenca Nevárez <span class="member-inst">GenteOil</span></li>
-          <li class="member-item"><span class="role-badge ext">Ext.</span> Eduardo Antonio Caicedo Coello <span class="member-inst">ULEAM</span></li>
-        </ul>
+    <div class="modal-body">
+      <div class="modal-meta" id="m-meta"></div>
+      <div class="modal-lang-tabs">
+        <button class="lang-tab active" data-lang="es">Español</button>
+        <button class="lang-tab" data-lang="en">English</button>
       </div>
-      <div class="biogea-col">
-        <div class="line-list">
-          <div class="line-item"><span class="line-num">L1</span><span class="line-text">Calidad de agua y estuarios — monitoreo fisicoquímico y biológico de sistemas costeros</span></div>
-          <div class="line-item"><span class="line-num">L2</span><span class="line-text">Manejo de suelos y aguas — mineralización de nitrógeno y emisiones de GEI</span></div>
-          <div class="line-item"><span class="line-num">L3</span><span class="line-text">Ecología costera y resiliencia socioambiental ante el cambio climático</span></div>
-          <div class="line-item"><span class="line-num">L4</span><span class="line-text">Acuicultura sostenible e innovación en biotecnología marina</span></div>
-          <div class="line-item"><span class="line-num">L5</span><span class="line-text">Georeferenciación y distribución de fitoplancton en sistemas estuarinos</span></div>
-        </div>
-        <div class="alliance-section">
-          <div class="alliance-label">Alianzas Interinstitucionales</div>
-          <div class="alliance-text">UNAL Palmira · ULEAM Sucre · Proyecto El Pajonal · Colegio Mayor de Antioquia</div>
-        </div>
-      </div>
+      <div class="abstract-text show" id="abs-es"></div>
+      <div class="abstract-text" id="abs-en"></div>
+      <div class="modal-doi" id="m-doi"></div>
     </div>
   </div>
 </div>
 
 <footer class="footer">
   <div class="footer-inner">
-    <div class="footer-text">BioGea Research Group · UTM FACM</div>
-    <div style="font-family:'EB Garamond',serif;font-size:12px;font-style:italic;color:rgba(247,244,238,.35);">Actualizado: marzo 2026</div>
-    <div class="footer-text">instinvest@utm.edu.ec</div>
+    <div class="f-text">BioGea Research Group · UTM FACM · Bahía de Caráquez</div>
+    <div style="font-family:'EB Garamond',serif;font-size:12px;font-style:italic;color:rgba(247,244,238,.3);">Actualizado: marzo 2026</div>
+    <div class="f-text">instinvest@utm.edu.ec</div>
   </div>
 </footer>
 
 <script>
-// PARTICLES
-const canvas = document.getElementById('particles');
-const ctx = canvas.getContext('2d');
-let W, H, particles = [];
-function resize(){ W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
-resize(); window.addEventListener('resize', resize);
-function mkP(){ return { x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.2+.3, vx:(Math.random()-.5)*.3, vy:(Math.random()-.5)*.3, a:Math.random()*.5+.1 }; }
-for(let i=0;i<80;i++) particles.push(mkP());
+// ── DATA ──
+const articles = [
+  {
+    q:'Q2', year:'2025', month:'Abril',
+    title:'Population fluctuation of the broad mite Polyhagotarsonemus latus (Banks) in Capsicum annuum (L.) in the province of Manabí, Ecuador',
+    journal:'Journal of Ecological Engineering',
+    doi:'https://doi.org/10.12911/22998993/202659',
+    authors:'Linzan-Cedeño et al. (incl. Pazmiño Castro, UTM)',
+    abs_es:'Este estudio analiza la dinámica poblacional del ácaro Polyhagotarsonemus latus en cultivos de pimiento (Capsicum annuum L.) en la provincia de Manabí, Ecuador. La investigación se realizó mediante fases de campo y laboratorio, con muestreos entre septiembre y diciembre de 2022. Se colectaron muestras de hojas, brotes, flores y frutos, identificando los distintos estadios de desarrollo del ácaro. Los resultados contribuyen al manejo integrado de plagas en sistemas hortícolas tropicales.',
+    abs_en:'This study analyzes the population dynamics of Polyhagotarsonemus latus in pepper crops (Capsicum annuum L.) in Manabí Province, Ecuador. The research was conducted through field and laboratory phases, with samplings carried out between September and December 2022. Samples were collected from leaves, shoots, flowers and fruits, identifying different developmental stages. Results contribute to integrated pest management in tropical horticultural systems.'
+  },
+  {
+    q:'Q2', year:'2025', month:'2025',
+    title:'Phytochemical characterization and antioxidant potential of black mangrove (Avicennia germinans L.) from the northern coast of Ecuador',
+    journal:'South African Journal of Chemical Engineering',
+    doi:'https://doi.org/10.1016/j.sajce.2025.01.001',
+    authors:'Bonilla-Loor, Solórzano-Zambrano, Pazmiño Castro et al. (UTM)',
+    abs_es:'Se evaluó el potencial fitoquímico y antioxidante del mangle negro (Avicennia germinans L.) de la costa norte del Ecuador mediante extracciones acuosas y etanólicas. Se determinaron compuestos fenólicos totales, flavonoides y capacidad antioxidante por métodos DPPH y FRAP. Los resultados evidencian el alto potencial bioactivo de esta especie de manglar para aplicaciones en la industria farmacéutica y alimentaria.',
+    abs_en:'The phytochemical and antioxidant potential of black mangrove (Avicennia germinans L.) from Ecuador\'s northern coast was evaluated using aqueous and ethanolic extractions. Total phenolic compounds, flavonoids and antioxidant capacity were determined by DPPH and FRAP methods. Results demonstrate the high bioactive potential of this mangrove species for pharmaceutical and food industry applications.'
+  },
+  {
+    q:'Q3', year:'2025', month:'Junio',
+    title:'Effect of extraction solvent on the recovery of bioactive compounds and antioxidant activity in Momordica charantia: Towards sustainable processes',
+    journal:'Edelweiss Applied Science and Technology',
+    doi:'https://doi.org/10.55214/25768484.v9i6.7779',
+    authors:'Solórzano-Zambrano, Bonilla-Loor, Pazmiño Castro et al. (UTM)',
+    abs_es:'Se evaluó el efecto del solvente de extracción sobre la recuperación de compuestos bioactivos y la actividad antioxidante en Momordica charantia (melón amargo). Se compararon diferentes solventes bajo criterios de sostenibilidad de procesos. Los resultados orientan hacia protocolos de extracción más eficientes y ambientalmente responsables para la industria fitofarmacéutica.',
+    abs_en:'The effect of extraction solvent on the recovery of bioactive compounds and antioxidant activity in Momordica charantia (bitter melon) was evaluated. Different solvents were compared under process sustainability criteria. Results guide towards more efficient and environmentally responsible extraction protocols for the phytopharmaceutical industry.'
+  },
+  {
+    q:'Q3', year:'2025', month:'2025',
+    title:'Physicochemical and functional characterization of melloco mucilage (Ullucus tuberosus Caldas) and its possible agroindustrial use',
+    journal:'Revista Colombiana de Ciencias Hortícolas',
+    doi:'https://doi.org/10.17584/rcch.2025v19i1',
+    authors:'Carrillo, Alcivar, Solórzano-Zambrano, Segovia-Cedeño, Pazmiño Castro, Bonilla-Loor (UTM)',
+    abs_es:'Se caracterizó fisicoquímica y funcionalmente el mucílago extraído del melloco (Ullucus tuberosus Caldas), tubérculo andino con potencial agroindustrial. Se determinaron propiedades reológicas, capacidad de retención de agua, emulsificación y gelificación. Los resultados abren perspectivas para el aprovechamiento de este subproducto en la industria alimentaria y de biopolímeros.',
+    abs_en:'The physicochemical and functional characterization of mucilage extracted from melloco (Ullucus tuberosus Caldas), an Andean tuber with agroindustrial potential, was performed. Rheological properties, water retention capacity, emulsification and gelation were determined. Results open prospects for using this by-product in the food and biopolymer industries.'
+  },
+  {
+    q:'Q3', year:'2025', month:'2025',
+    title:'Physicochemical Factors Affecting Nitrogen Mineralization in Soil Cultivated Tropical Pastures',
+    journal:'Sarhad Journal of Agriculture',
+    doi:'https://doi.org/10.17582/journal.sja/2023/39.sp2.118.128',
+    authors:'Gerardo J. Cuenca-Nevárez & Juan Carlos Menjivar-Flores (UTM + UNAL)',
+    abs_es:'Se analizaron los factores fisicoquímicos del suelo que inciden en la mineralización del nitrógeno en pastos tropicales de la provincia de Manabí. Se tomaron muestras de 35 suelos de fincas con pasturas, evaluando parámetros físicos y químicos que afectan la disponibilidad de nitrógeno mineralizable. Los resultados contribuyen a la comprensión de la dinámica del N en sistemas ganaderos tropicales del Ecuador.',
+    abs_en:'The physicochemical soil factors affecting nitrogen mineralization in tropical pastures in Manabí Province were analyzed. Samples from 35 farms with pastures were collected, evaluating physical and chemical parameters affecting mineralizable nitrogen availability. Results contribute to understanding N dynamics in tropical livestock systems in Ecuador.'
+  },
+  {
+    q:'Q3', year:'2025', month:'2025',
+    title:'Análisis químico proximal de los residuos procedentes de la elaboración de cerveza artesanal y su aceptación en cerdos de traspatio (Sus scrofa domesticus)',
+    journal:'Revista Mexicana de Ciencias Pecuarias',
+    doi:'https://doi.org/10.22319/rmcp.v16i1.6304',
+    authors:'Cuenca-Nevárez, Torres Barberán, Talledo Solórzano et al. (UTM)',
+    abs_es:'Se realizó el análisis químico proximal de los residuos sólidos generados en la producción de cerveza artesanal y se evaluó su aceptación como sustituto parcial del alimento convencional en cerdos de traspatio. El experimento tuvo 150 días de duración siguiendo normativas ecuatorianas de bienestar animal. Los resultados mostraron que los residuos de cerveza artesanal pueden constituir un alimento alternativo viable para la porcicultura de pequeña escala.',
+    abs_en:'A proximal chemical analysis of solid residues generated in artisanal beer production was performed, and their acceptance as a partial substitute for conventional feed in backyard pigs was evaluated. The experiment lasted 150 days following Ecuadorian animal welfare regulations. Results showed that artisanal beer residues can constitute a viable alternative feed for small-scale pig farming.'
+  },
+  {
+    q:'INT', year:'2025', month:'2025',
+    title:'Multivariate Analysis of Ecological Resilience and Vulnerability in "La Segua" Wetland: Implications for Conservation and Sustainable Natural Resource Management',
+    journal:'Springer Nature · Capítulo 13 · Wetland Ecosystems',
+    doi:'https://doi.org/10.1007/978-3-031-91982-4_13',
+    authors:'Cuenca-Nevárez, Talledo-Solórzano, D. Cuenca-Nevárez, Páez, Pazmiño Castro et al. (UTM)',
+    abs_es:'Se realizó un análisis multivariado de la resiliencia ecológica y vulnerabilidad del humedal costero "La Segua" en Manabí, Ecuador. Se estudiaron 35 unidades de muestreo evaluando la sensibilidad del ecosistema, intensidad de impactos ambientales y categorías de actividades protegidas mediante dendrogramas de correlación de Spearman y biplots. Los resultados muestran que el 45.27% del humedal presenta sensibilidad moderada y un 14.4% se encuentra en condición óptima, evidenciando la necesidad de estrategias de conservación participativas.',
+    abs_en:'A multivariate analysis of ecological resilience and vulnerability of the coastal wetland "La Segua" in Manabí, Ecuador was conducted. Thirty-five sampling units were studied evaluating ecosystem sensitivity, intensity of environmental impacts and categories of protection activities using Spearman correlation dendrograms and biplots. Results show 45.27% of the wetland presents moderate sensitivity and 14.4% is in optimal condition, evidencing the need for participatory conservation strategies.'
+  }
+];
+
+// ── RENDER ARTICLE CARDS ──
+const grid = document.getElementById('articles-grid');
+articles.forEach((a,i) => {
+  const card = document.createElement('div');
+  card.className = 'art-card reveal';
+  card.innerHTML = `
+    <span class="art-q ${a.q}">${a.q}</span>
+    <div class="art-title">${a.title}</div>
+    <div class="art-journal">${a.journal}</div>
+    <div class="art-year">${a.year}</div>
+  `;
+  card.addEventListener('click', () => openModal(i));
+  grid.appendChild(card);
+});
+
+// ── RENDER TIMELINE ──
+const tl = document.getElementById('timeline');
+const sorted = [...articles].sort((a,b) => a.year - b.year);
+sorted.forEach(a => {
+  const item = document.createElement('div');
+  item.className = 'tl-item';
+  item.innerHTML = `
+    <div class="tl-dot"></div>
+    <div class="tl-date">${a.year} · ${a.month}</div>
+    <div class="tl-title">${a.title}</div>
+    <div class="tl-journal">${a.journal}</div>
+    <span class="tl-badge" style="background:${a.q==='Q2'?'#1a3a5c':a.q==='INT'?'#1a6b3a':'#5c3a1a'}">${a.q}</span>
+  `;
+  tl.appendChild(item);
+});
+
+// ── MODAL ──
+function openModal(i) {
+  const a = articles[i];
+  document.getElementById('m-q').textContent = `${a.q} · ${a.journal}`;
+  document.getElementById('m-title').textContent = a.title;
+  document.getElementById('m-meta').innerHTML = `
+    <div class="modal-meta-item"><strong>Autores</strong><span>${a.authors}</span></div>
+    <div class="modal-meta-item"><strong>Año</strong><span>${a.year}</span></div>
+    <div class="modal-meta-item"><strong>Cuartil</strong><span>${a.q}</span></div>
+    <div class="modal-meta-item"><strong>Base</strong><span>Scopus / WoS</span></div>
+  `;
+  document.getElementById('abs-es').textContent = a.abs_es;
+  document.getElementById('abs-en').textContent = a.abs_en;
+  document.getElementById('m-doi').innerHTML = `<strong style="font-family:'JetBrains Mono',monospace;font-size:7.5px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-muted);display:block;margin-bottom:6px;">DOI</strong><a href="${a.doi}" target="_blank">${a.doi}</a>`;
+  document.getElementById('modal').classList.add('open');
+  // reset tabs
+  document.querySelectorAll('.lang-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.lang-tab')[0].classList.add('active');
+  document.getElementById('abs-es').classList.add('show');
+  document.getElementById('abs-en').classList.remove('show');
+}
+document.getElementById('modal-close').addEventListener('click',()=>document.getElementById('modal').classList.remove('open'));
+document.getElementById('modal').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.classList.remove('open');});
+document.querySelectorAll('.lang-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.lang-tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    const lang=tab.dataset.lang;
+    document.getElementById('abs-es').classList.toggle('show',lang==='es');
+    document.getElementById('abs-en').classList.toggle('show',lang==='en');
+  });
+});
+
+// ── PARTICLES ──
+const canvas=document.getElementById('canvas'),ctx=canvas.getContext('2d');
+let W,H,pts=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+resize();window.addEventListener('resize',resize);
+for(let i=0;i<70;i++)pts.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.1+.3,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,a:Math.random()*.45+.1});
 function draw(){
   ctx.clearRect(0,0,W,H);
-  particles.forEach(p=>{
-    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-    ctx.fillStyle=`rgba(201,152,10,${p.a})`; ctx.fill();
-    p.x+=p.vx; p.y+=p.vy;
-    if(p.x<0||p.x>W) p.vx*=-1;
-    if(p.y<0||p.y>H) p.vy*=-1;
+  pts.forEach(p=>{
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(201,152,10,${p.a})`;ctx.fill();
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
   });
-  for(let i=0;i<particles.length;i++){
-    for(let j=i+1;j<particles.length;j++){
-      const dx=particles[i].x-particles[j].x, dy=particles[i].y-particles[j].y;
-      const d=Math.sqrt(dx*dx+dy*dy);
-      if(d<120){ ctx.beginPath(); ctx.strokeStyle=`rgba(201,152,10,${.08*(1-d/120)})`; ctx.lineWidth=.5; ctx.moveTo(particles[i].x,particles[i].y); ctx.lineTo(particles[j].x,particles[j].y); ctx.stroke(); }
-    }
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+    const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
+    if(d<110){ctx.beginPath();ctx.strokeStyle=`rgba(201,152,10,${.07*(1-d/110)})`;ctx.lineWidth=.5;ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.stroke();}
   }
   requestAnimationFrame(draw);
 }
 draw();
 
-// SCROLL REVEAL
-const revEls = document.querySelectorAll('.reveal');
-new IntersectionObserver((entries)=>{
-  entries.forEach((e,i)=>{ if(e.isIntersecting) setTimeout(()=>e.target.classList.add('visible'),i*80); });
-},{threshold:.1}).observe && revEls.forEach(el=>{
-  new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); } }); },{threshold:.1}).observe(el);
+// ── SCROLL REVEAL ──
+const reveals=document.querySelectorAll('.reveal');
+reveals.forEach(el=>{new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.1}).observe(el);});
+
+// ── TIMELINE REVEAL ──
+document.querySelectorAll('.tl-item').forEach((el,i)=>{
+  new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*120);});},{threshold:.1}).observe(el);
 });
 
-// COUNTER
-function count(el,target,dur=1600){
-  let s=0, step=target/(dur/16);
-  const t=setInterval(()=>{ s+=step; if(s>=target){s=target;clearInterval(t);} el.textContent=Math.floor(s); },16);
-}
+// ── COUNTERS ──
+function count(el,target,dur=1500){let s=0,step=target/(dur/16);const t=setInterval(()=>{s+=step;if(s>=target){s=target;clearInterval(t);}el.textContent=Math.floor(s);},16);}
+new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.querySelectorAll('[data-target]').forEach(el=>count(el,+el.dataset.target));});},{threshold:.3}).observe(document.querySelector('.kpi-strip'));
 
-// KPI observer
-new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      e.target.querySelectorAll('[data-target]').forEach(el=>count(el,parseInt(el.dataset.target)));
-    }
-  });
-},{threshold:.3}).observe(document.querySelector('.kpi-strip'));
-
-// BAREMO observer
-new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      count(document.getElementById('baremo-score'),78,1800);
-      document.querySelectorAll('.baremo-fill').forEach((b,i)=>setTimeout(()=>b.style.width=b.dataset.pct+'%',i*150+400));
-    }
-  });
-},{threshold:.3}).observe(document.querySelector('.baremo-panel'));
+// ── BAREMO ANIMATE ──
+new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){count(document.getElementById('b-score'),78,1800);document.querySelectorAll('.b-fill').forEach((b,i)=>setTimeout(()=>b.style.width=b.dataset.pct+'%',i*150+400));}});},{threshold:.3}).observe(document.querySelector('.baremo-panel'));
 </script>
 </body>
 </html>
